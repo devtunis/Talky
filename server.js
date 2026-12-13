@@ -16,7 +16,7 @@ const io = new Server(httpServer, {
     
     
   },
-  pingTimeout:10000,
+  pingTimeout:3000,
   pingInterval:5000 
   
 });
@@ -25,13 +25,13 @@ const lastMessageRoom = new Map()
 const TrackOwner = new Map()
 const idTracker = new Map()
 io.on('connection', (socket) => {
-    console.log(socket.id,"connected")
- 
+    
 
       io.emit("rooms",allrooms)
 
 
       socket.on("joinSession",(roomName)=>{
+        console.log("i enter here again")
 
             socket.join(`room:::${roomName}`);
            
@@ -73,7 +73,7 @@ io.on('connection', (socket) => {
                 lastMessage :   lastMessageRoom.get(`room:::${roomName}`)
             });
 
-
+        console.log(TrackOwner,idTracker)
       }) 
  
       socket.on("leaveSession",(roomIdLeft)=>{
@@ -120,38 +120,86 @@ io.on('connection', (socket) => {
     })
   
  
+ 
  //LgcuvNrDLybM-yIVAAAE
   socket.on('disconnect', () => {
     
     console.log(socket.id,' user disconnected');
 
+    const getRoomSocketHeFllow = TrackOwner.get(socket.id)
+ 
+
+        //  socket.to(`room:::${TrackOwner.get(socket.id)}`).emit(`event:${TrackOwner.get(socket.id)}`,{
+        //       type:"LeftRoom",
+        //       message: "hello"
+        //   });
+        //     allrooms = allrooms.filter(item=>item!=TrackOwner.get(socket.id))
+        //        io.in(`room:::${TrackOwner.get(socket.id)}`).socketsLeave(`room:::${TrackOwner.get(socket.id)}`);
 
 
+
+
+
+    TrackOwner.delete(socket.id)
+
+    if(socket.id == idTracker.get(getRoomSocketHeFllow)){
+      idTracker.delete(getRoomSocketHeFllow)
+
+
+
+
+
+    }
+
+
+   
+   
+    
+    
+    
+  
+
+    
+
+     
            
             
 
 
 
-    if(TrackOwner.has(socket.id)){
-       if(!idTracker.has(TrackOwner.has(socket.id)))
-            {
+    // if(TrackOwner.has(socket.id)){
+         
+    //      console.log(io.sockets.adapter.rooms,"this all rooms")
+
+    //          socket.to(`room:::${TrackOwner.get(socket.id)}`).emit(`event:${TrackOwner.get(socket.id)}`,{
+    //           type:"LeftRoom",
+    //           message: "hello"
+    //       });
+    //         allrooms = allrooms.filter(item=>item!=TrackOwner.get(socket.id))
+    //           io.in(`room:::${TrackOwner.get(socket.id)}`).socketsLeave(`room:::${TrackOwner.get(socket.id)}`);
+
+
+
+            
+    //    if(!idTracker.has(TrackOwner.has(socket.id)))
+    //         {
 
               
-               idTracker.delete(TrackOwner.get(socket.id))
+    //            idTracker.delete(TrackOwner.get(socket.id))
               
 
 
-            }
+    //         }
 
 
-      console.log("this socket id owner left the chat with room ",socket.id,TrackOwner.get(socket.id))
-        if(TrackOwner.has(socket.id)){
-               TrackOwner.delete(socket.id)
-               console.log("we delte you and need new id to connect wiht it ")
+    //   console.log("this socket id owner left the chat with room ",socket.id,TrackOwner.get(socket.id))
+    //     if(TrackOwner.has(socket.id)){
+    //            TrackOwner.delete(socket.id)
+    //            console.log("we delte you and need new id to connect wiht it ")
              
-            }
+    //         }
 
-    }
+    // }
   });
 });
  

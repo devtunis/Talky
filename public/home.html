@@ -1,30 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>home</title>
+    <title>Rooms | Premium Chat</title>
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
 
-    <h1>Available roomss</h1>
-    <div id="rooms">
-        
-        
-    </div>
+    <main class="app">
 
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <span>Connect<span class="brand-light">.</span></span>
+            </div>
 
-   
-    <div class="divvs">
+            <div class="status">
+                <span class="status-dot"></span>
+                All systems online
+            </div>
+        </header>
 
-    <button class="btn_create" id="createBtn">create New room </button>
- 
-    </div>
-   
+        <section class="welcome">
+            <span class="eyebrow">YOUR COMMUNITY</span>
+            <h1>Find your <span>space.</span></h1>
+            <p>Choose a room and start connecting with people.</p>
+        </section>
+
+        <section class="rooms-section">
+            <div class="section-header">
+                <div>
+                    <h2>Available rooms</h2>
+                    <p>Explore conversations and communities.</p>
+                </div>
+
+                <span class="room-label">PUBLIC CHANNELS</span>
+            </div>
+
+            <div id="rooms" class="rooms-grid">
+                <!-- Rooms loaded from socket.io -->
+            </div>
+        </section>
+
+        <footer class="footer">
+            <button class="btn_create" id="createBtn">
+                <span class="plus">+</span>
+                Create new room
+            </button>
+
+            <p>Made for meaningful conversations.</p>
+        </footer>
+
+    </main>
+
     <script src="/socket.io/socket.io.js"></script>
     <script type="module" src="home.js"></script>
-    
 
 </body>
 </html>
