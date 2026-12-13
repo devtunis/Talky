@@ -1,10 +1,33 @@
 import { MessageStructe } from "./messageComponent.js";
-
-const socket  = io()
+import socket from "./socket/socket.js";
+ 
  
 let canIscrolle = true 
+
+let leaving = false;
+  const params = new URLSearchParams(window.location.search);
+  const roomid = params.get("roomid");
+history.pushState({ session: true }, "", location.href);
+
+window.addEventListener("popstate", () => {
+    if (leaving) return;
+
+    leaving = true;
+
+    console.log("Back detected");
+
+    socket.emit("leaveSession" ,roomid);
+
+    window.location.replace("http://localhost:3000/static/home.html");
+});
+
 window.addEventListener("DOMContentLoaded",()=>{
   //create room 
+
+
+
+
+
   let audio = new Audio('./audio/pop3.mp3');
   audio.play();
 
@@ -14,19 +37,19 @@ window.addEventListener("DOMContentLoaded",()=>{
 
   
   document.getElementById("box-chat").onmouseenter = ()=>{
-    console.log("he working dont woryy")
+   
     canIscrolle = false
   }
   document.getElementById("box-chat").onmouseleave = ()=>{
-    console.log("mouse live")
+ 
     canIscrolle = true 
-     const removeitemx = boxChat.querySelector(".notifcation");
+  //    const removeitemx = boxChat.querySelector(".notifcation");
 
-            if (removeitemx) {
-                removeitemx.removeChild(removeitemx);
-            }
+  //           if (removeitemx) {
+  //               removeitemx.removeChild(removeitemx);
+  //           }
+  // }
   }
-
 
 
  
@@ -61,6 +84,17 @@ window.addEventListener("DOMContentLoaded",()=>{
           roomName : roomid,
           time : format
       })
+
+      // setInterval(() => {
+
+      //      emit(socket,"bordcast-room",{
+      //     valueMessage ,
+      //     id : myid ,
+      //     roomName : roomid,
+      //     time : format
+      // })
+ 
+      // }, 1000);
  
       document.getElementById("Inmessage").value = ""
 
@@ -77,6 +111,49 @@ window.addEventListener("DOMContentLoaded",()=>{
     })
   })
   socket.on(`event:${roomid}`, (data) => {
+      if(data.type=="LeftRoom"){
+         
+
+        const audio = new Audio("./audio/closeMeeting.mp3")
+        audio.play()
+        
+        document.getElementById("pop-hangout").innerHTML = `
+
+            <div class="hangout-card">
+        <div class="hangout-header">
+            <div class="mac-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span class="window-title">Hangout</span>
+        </div>
+
+        <div class="hangout-content">
+            <div class="hangout-icon">🔒</div>
+
+            <h2>Room Closed</h2>
+
+            <p class="hangout-message">
+                This room has been closed by its owner.
+            </p>
+
+            <p class="hangout-submessage">
+                You can no longer send or receive messages in this room.
+            </p>
+
+            
+        </div>
+    </div>
+    
+        
+        `
+
+        setTimeout(() => {
+                 location.href = "http://localhost:3000/static/home.html"
+        }, 1000);
+  
+      }
       if(data.type=="Welcome")
       {
 

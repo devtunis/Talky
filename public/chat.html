@@ -199,6 +199,141 @@
 
     </main>
 
+   <div class="pop-up-hangout" id="pop-hangout">
+
+    </div>
+
+
+<style>
+.pop-up-hangout {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+.hangout-card {
+    width: 260px;
+    overflow: hidden;
+    background: rgba(255,255,255,.94);
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 13px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.13);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: hangoutShow .3s ease-out;
+}
+
+.hangout-header {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    background: rgba(245,245,247,.9);
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    position: relative;
+}
+
+.mac-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.mac-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.mac-dots span:nth-child(1) { background: #ff5f57; }
+.mac-dots span:nth-child(2) { background: #febc2e; }
+.mac-dots span:nth-child(3) { background: #28c840; }
+
+.window-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #85858b;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.hangout-content {
+    padding: 19px 17px 17px;
+    text-align: center;
+}
+
+.hangout-icon {
+    width: 39px;
+    height: 39px;
+    margin: 0 auto 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f2f0fa;
+    font-size: 19px;
+}
+
+.hangout-card h2 {
+    margin: 0 0 7px;
+    color: #1d1d1f;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -.3px;
+}
+
+.hangout-message {
+    margin: 0 0 5px;
+    color: #48484a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.hangout-submessage {
+    margin: 0 auto 16px;
+    color: #8e8e93;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.hangout-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #007aff;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.hangout-btn:hover {
+    background: #0066d6;
+    transform: translateY(-1px);
+}
+
+.hangout-btn span {
+    margin-right: 5px;
+}
+
+@keyframes hangoutShow {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+
 
     <!-- SOCKET.IO -->
     <script src="/socket.io/socket.io.js"></script>

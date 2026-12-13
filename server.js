@@ -5,7 +5,7 @@ import crypto from "crypto"
 const app = express()
 app.use(express.json())
 app.use("/static",express.static('public'));
-
+let allrooms = [] 
 
 const httpServer =    http.createServer(app)
 
@@ -16,67 +16,142 @@ const io = new Server(httpServer, {
     
     
   },
-  pingTimeout:5000,
-  pingInterval:3000 
+  pingTimeout:10000,
+  pingInterval:5000 
   
 });
 
 const lastMessageRoom = new Map()
-
+const TrackOwner = new Map()
+const idTracker = new Map()
 io.on('connection', (socket) => {
     console.log(socket.id,"connected")
  
 
+      io.emit("rooms",allrooms)
 
-   socket.on("joinSession",(roomName)=>{
 
-        socket.join(`room:::${roomName}`);
- 
-        if(!lastMessageRoom.has(`room:::${roomName}` )){
-          lastMessageRoom.set(`room:::${roomName}` , [])
-        }
-     
-        const clients = io.sockets.adapter.rooms.get(`room:::${roomName}`);
+      socket.on("joinSession",(roomName)=>{
+
+            socket.join(`room:::${roomName}`);
+           
+            if(!TrackOwner.has(socket.id)){
+              TrackOwner.set(socket.id ,roomName)
+              
+             
+            }
+
+            if(!idTracker.has(roomName))
+            {
+
+               idTracker.set(roomName  ,socket.id)
+              
+
+
+            }
+            
     
-   
-        io.to(`room:::${roomName}`).emit(`event:${roomName}`,{
-            type :"Welcome",
-            message : `Hi welcome to room:::${roomName}`,
-            users : [...clients],
-            lastMessage :   lastMessageRoom.get(`room:::${roomName}`)
-        });
+            if(!lastMessageRoom.has(`room:::${roomName}` )){
+              lastMessageRoom.set(`room:::${roomName}` , [])
+              
+
+            }
         
+            const clients = io.sockets.adapter.rooms.get(`room:::${roomName}`);
+        
+      
+            io.to(`room:::${roomName}`).emit(`event:${roomName}`,{
+                type :"Welcome",
+                message : `Hi welcome to room:::${roomName}`,
+                users : [...clients],
+                lastMessage :   lastMessageRoom.get(`room:::${roomName}`)
+            });
+            
 
-        io.to(socket.id).emit(`getLastMessage`,{
-            type :"lastMessages",
-            lastMessage :   lastMessageRoom.get(`room:::${roomName}`)
-        });
+            io.to(socket.id).emit(`getLastMessage`,{
+                type :"lastMessages",
+                lastMessage :   lastMessageRoom.get(`room:::${roomName}`)
+            });
 
 
-   })
-
-   
+      }) 
  
-  
-  
-    socket.on("bordcast-room",(data)=>{
-          if(lastMessageRoom.has(`room:::${data.roomName}`)){
-             lastMessageRoom.get(`room:::${data.roomName}`).push(data)
+      socket.on("leaveSession",(roomIdLeft)=>{
+         if(idTracker.has(roomIdLeft)){
+          if(idTracker.get(roomIdLeft) == socket.id){
+            // delte the connection from the socket and make all pople out of this room
+            const clients =   io.sockets.adapter.rooms.get(`room:::${roomIdLeft}`);
+
+
+
+            console.log(clients ,"this people connteced here ?? i think log out all people")
+           
+             socket.to(`room:::${roomIdLeft}`).emit(`event:${roomIdLeft}`,{
+              type:"LeftRoom",
+              message: "hello"
+          });
+            allrooms = allrooms.filter(item=>item!=TrackOwner.get(socket.id))
      
+
           }
-       
-         
-          io.to(`room:::${data.roomName}`).emit(`event:${data.roomName}`,{
-            type:"message",
-            message: data
-        });
-  })
+      
+        }
+      })
+    
+        
+      socket.on("filterListes",()=>{
+          io.emit("listRooms",allrooms.filter(item=>item!=TrackOwner.get(socket.id)))
+      })
+  
+    
+      socket.on("bordcast-room",(data)=>{
+            if(lastMessageRoom.has(`room:::${data.roomName}`)){
+              lastMessageRoom.get(`room:::${data.roomName}`).push(data)
+      
+            }
+        
+          
+
+
+            io.to(`room:::${data.roomName}`).emit(`event:${data.roomName}`,{
+              type:"message",
+              message: data
+          });
+    })
   
  
- 
+ //LgcuvNrDLybM-yIVAAAE
   socket.on('disconnect', () => {
     
-    console.log('A user disconnected');
+    console.log(socket.id,' user disconnected');
+
+
+
+           
+            
+
+
+
+    if(TrackOwner.has(socket.id)){
+       if(!idTracker.has(TrackOwner.has(socket.id)))
+            {
+
+              
+               idTracker.delete(TrackOwner.get(socket.id))
+              
+
+
+            }
+
+
+      console.log("this socket id owner left the chat with room ",socket.id,TrackOwner.get(socket.id))
+        if(TrackOwner.has(socket.id)){
+               TrackOwner.delete(socket.id)
+               console.log("we delte you and need new id to connect wiht it ")
+             
+            }
+
+    }
   });
 });
  
@@ -94,12 +169,9 @@ app.get("/chat",(req,res)=>{
 
 app.get("/createRoom", (req, res) => {
     const roomId = crypto.randomBytes(10).toString("hex");
-
-    // Create your room here
-    console.log("Room created:", roomId);
-
+    allrooms.push(roomId)
     res.redirect(`/static/chat.html?roomid=${roomId}`);
 });
 
 
-httpServer.listen(3000,()=>console.log("server working"))
+httpServer.listen(3000,()=>console.log("server working 3000"))
