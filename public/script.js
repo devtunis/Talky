@@ -18,7 +18,7 @@ window.addEventListener("popstate", () => {
 
     socket.emit("leaveSession" ,roomid);
 
-    window.location.replace("http://localhost:3000/static/home.html");
+    window.location.replace("http://localhost:3000/static/index.html");
 });
 
 window.addEventListener("DOMContentLoaded",()=>{
@@ -150,7 +150,7 @@ window.addEventListener("DOMContentLoaded",()=>{
         `
 
         setTimeout(() => {
-                 location.href = "http://localhost:3000/static/home.html"
+                 location.href = "http://localhost:3000/static/index.html"
         }, 1000);
   
       }

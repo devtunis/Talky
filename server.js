@@ -127,7 +127,7 @@ io.on('connection', (socket) => {
     console.log(socket.id,' user disconnected');
 
     const getRoomSocketHeFllow = TrackOwner.get(socket.id)
- 
+    console.log("you follow the room",getRoomSocketHeFllow)
 
         //  socket.to(`room:::${TrackOwner.get(socket.id)}`).emit(`event:${TrackOwner.get(socket.id)}`,{
         //       type:"LeftRoom",
