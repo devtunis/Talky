@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Group Chat - Messages</title>
+
+    <link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- MACOS TITLE BAR -->
+        <header class="topbar">
+
+            <div class="window-controls">
+                
+            </div>
+
+            <h2>Messages</h2>
+
+            <span class="app-status">● Connected</span>
+
+        </header>
+
+
+        <div class="workspace">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+
+                <div class="sidebar-heading">
+                    <h2>Messages</h2>
+                </div>
+
+                <!-- SEARCH -->
+                <input
+                    type="search"
+                    class="sidebar-search"
+                    placeholder="⌕  Search"
+                />
+
+                <!-- GROUP -->
+                <div class="sidebar-section">
+                    <h4>CONVERSATIONS</h4>
+
+                    <div class="room-card">
+
+                        <div class="room-icon">
+                            🏕️
+                        </div>
+
+                        <div class="room-info">
+                            <h3>My Group</h3>
+                            <p>Group conversation</p>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- CONNECTED PEOPLE -->
+                <div class="sidebar-section">
+
+                    <h4>ONLINE MEMBERS</h4>
+
+                    <div id="connectedPeople"></div>
+
+                </div>
+
+
+                <!-- FRIENDS -->
+                <div class="sidebar-section">
+
+                    <h4>FRIENDS</h4>
+
+                    <div id="list-freind"></div>
+
+                </div>
+
+
+                <!-- USER INFO -->
+                <div class="sidebar-footer">
+
+                    <div class="profile-avatar">
+                        👤
+                    </div>
+
+                    <div class="profile-info">
+                        <span>MY ID</span>
+                        <p id="myid">Connecting...</p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- CHAT SECTION -->
+            <section class="chat-section">
+
+                <!-- CHAT HEADER -->
+                <header class="chat-header">
+
+                    <div class="chat-title">
+
+                        <h2>To: My Group 🏕️</h2>
+
+                        <p>
+                            Room:
+                            <span id="roomid"></span>
+                        </p>
+
+                    </div>
+
+                    <div class="chat-actions">
+
+                        <div class="member-count">
+                            <span>●</span>
+                            <span id="usersNumber">0</span>
+                            members
+                        </div>
+
+                    </div>
+
+                </header>
+
+
+                <!-- MESSAGES -->
+                <div class="box-chat" id="box-chat">
+
+                </div>
+
+
+                <!-- ALERTS -->
+                <div id="boxAlert"></div>
+
+
+                <!-- MESSAGE COMPOSER -->
+                <div class="composer">
+
+                    <!-- EMOJI PICKER -->
+                    <div class="emoji">
+
+                        <span onclick="copyEmoji(this)">😀</span>
+                        <span onclick="copyEmoji(this)">😃</span>
+                        <span onclick="copyEmoji(this)">😄</span>
+                        <span onclick="copyEmoji(this)">😁</span>
+                        <span onclick="copyEmoji(this)">😆</span>
+                        <span onclick="copyEmoji(this)">😂</span>
+                        <span onclick="copyEmoji(this)">🤣</span>
+                        <span onclick="copyEmoji(this)">🥹</span>
+                        <span onclick="copyEmoji(this)">😍</span>
+                        <span onclick="copyEmoji(this)">🥰</span>
+                        <span onclick="copyEmoji(this)">😎</span>
+                        <span onclick="copyEmoji(this)">🤩</span>
+                        <span onclick="copyEmoji(this)">🥳</span>
+                        <span onclick="copyEmoji(this)">😭</span>
+                        <span onclick="copyEmoji(this)">😱</span>
+                        <span onclick="copyEmoji(this)">💀</span>
+                        <span onclick="copyEmoji(this)">🎉</span>
+                        <span onclick="copyEmoji(this)">🎊</span>
+                        <span onclick="copyEmoji(this)">🎁</span>
+                        <span onclick="copyEmoji(this)">✨</span>
+
+                    </div>
+
+
+                    <!-- INPUT -->
+                    <div class="input-row">
+
+                        <button id="share" class="share-btn">
+                            +
+                        </button>
+
+                        <input
+                            type="text"
+                            id="Inmessage"
+                            placeholder="iMessage"
+                            autocomplete="off"
+                        />
+
+                        <button id="SendMessage" class="send-btn">
+                            ↑
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- SOCKET.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script type="module" src="script.js"></script>
+
+
+    <!-- EMOJI FUNCTION -->
+    <script>
+
+        function copyEmoji(element) {
+
+            const emoji = element.innerText;
+
+            const input = document.getElementById("Inmessage");
+
+            input.value += emoji;
+
+            input.focus();
+
+        }
+
+    </script>
+
+</body>
+</html>

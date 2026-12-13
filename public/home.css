@@ -1,0 +1,107 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #f5f5f7;
+    --white: #ffffff;
+    --silver: #e9eaed;
+    --text: #1d1d1f;
+    --muted: #86868b;
+    --border: #e5e5e8;
+    --accent: #8b9aaa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* HOME WINDOW */
+
+.divvs {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 360px;
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.07),
+        0 3px 12px rgba(0,0,0,0.025);
+}
+
+/* MAC WINDOW DECORATION */
+
+.divvs::before {
+    content: "";
+    display: block;
+
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    background: #ff605c;
+
+    box-shadow:
+        18px 0 #ffbd44,
+        36px 0 #00ca4e;
+
+    margin-bottom: 12px;
+}
+
+/* CREATE ROOM */
+
+.btn_create {
+    width: 100%;
+    padding: 14px;
+
+    background: #1d1d1f;
+    color: white;
+
+    border: 1px solid #1d1d1f;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn_create:hover {
+    background: #414146;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+.btn_create:active {
+    transform: scale(0.98);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 450px) {
+    .divvs {
+        width: calc(100% - 36px);
+        padding: 27px;
+    }
+}
